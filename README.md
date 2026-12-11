@@ -71,7 +71,11 @@ mvn test
 
 ## Fora do escopo
 
-Boletos de arrecadação (contas de consumo e tributos, que começam com 8 e têm 48 dígitos) usam outro layout e não são tratados aqui.
+Também valida **boletos de arrecadação** (contas de consumo, tributos e multas), que começam com 8 e têm 48 dígitos. Eles usam outro layout: 4 blocos de 11 dígitos, cada um com seu DV, e o 3º dígito diz se os DVs são calculados em módulo 10 ou módulo 11. No módulo 11 de arrecadação, resultado 10 ou 11 vira 0 (no boleto bancário vira 1).
+
+```bash
+java -jar target/validador-boleto-1.0.0.jar "82620000001-4 57900001202-4 61211000000-9 00004321123-4"
+```
 
 ## Licença
 

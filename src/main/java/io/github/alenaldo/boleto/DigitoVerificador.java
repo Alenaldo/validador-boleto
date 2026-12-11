@@ -40,6 +40,21 @@ public final class DigitoVerificador {
         return dv == 0 || dv == 10 || dv == 11 ? 1 : dv;
     }
 
+    /**
+     * Módulo 11 dos boletos de arrecadação (contas de consumo e tributos). Mesmos pesos 2 a 9,
+     * mas quando o resultado dá 10 ou 11 o dígito vale 0, e não 1 como no boleto bancário.
+     */
+    public static int modulo11Arrecadacao(String numero) {
+        int soma = 0;
+        int peso = 2;
+        for (int i = numero.length() - 1; i >= 0; i--) {
+            soma += digito(numero, i) * peso;
+            peso = peso == 9 ? 2 : peso + 1;
+        }
+        int dv = 11 - soma % 11;
+        return dv >= 10 ? 0 : dv;
+    }
+
     private static int digito(String numero, int posicao) {
         char c = numero.charAt(posicao);
         if (c < '0' || c > '9') {
